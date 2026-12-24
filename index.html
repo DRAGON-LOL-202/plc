@@ -133,6 +133,7 @@ aside{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .box{container-type:inline-size}.qs{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,600px),1fr));gap:14px;align-items:start}.qs .q{margin:0}
 @container(min-width:1240px){.sim.wide{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
 @media(min-width:1001px){aside{padding-inline:12px}main,header{padding-inline:28px}}
+.spin.slow{animation-duration:4.5s}
 </style></head><body>
 <div class="app"><aside><div class="top"><a class="brand" href="#home">كتاب PLC التفاعلي</a><button id="fold" aria-expanded="true" aria-controls="menu" aria-label="اطوي القايمة" title="اطوي القايمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM15 5v14M8 9l3 3-3 3"/></svg></button></div><nav id="menu" aria-label="أقسام الكتاب"><a href="#summary" title="الملخص" aria-label="الملخص"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM9 9h6M9 13h6"/></svg><span class="l">الملخص</span><span class="s">ملخص</span></a><a href="#circuits" title="الكلاسيك كنترول" aria-label="الكلاسيك كنترول"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v5M12 17v5M7 7h10v10H7zM7 17L17 7"/></svg><span class="l">الكلاسيك كنترول</span><span class="s">كلاسيك</span></a><a href="#ladder" title="رسومات PLC" aria-label="رسومات PLC"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v18M20 3v18M4 12h5M15 12h5M9 7v10M15 7v10"/></svg><span class="l">رسومات PLC</span><span class="s">PLC</span></a><a href="#questions" title="الأسئلة" aria-label="الأسئلة"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M12 17v.1"/></svg><span class="l">الأسئلة</span><span class="s">أسئلة</span></a><a href="#compare" title="المقارنات" aria-label="المقارنات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM12 5v14M4 10h16"/></svg><span class="l">المقارنات</span><span class="s">مقارنات</span></a><a href="#terms" title="المصطلحات" aria-label="المصطلحات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span class="l">المصطلحات</span><span class="s">كلمات</span></a><a href="#test" title="اختبر نفسك" aria-label="اختبر نفسك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span class="l">اختبر نفسك</span><span class="s">اختبار</span></a></nav>
 <details class="set"><summary>راحة العين</summary><p>لون الكتاب</p><div class="row sw"><button data-col="beige" aria-label="بيج" title="بيج" style="--k:#dcc8a2"></button><button data-col="green" aria-label="أخضر" title="أخضر" style="--k:#4c7553"></button><button data-col="teal" aria-label="تركواز" title="تركواز" style="--k:#3b7674"></button><button data-col="navy" aria-label="كحلي" title="كحلي" style="--k:#3f5b8c"></button><button data-col="plum" aria-label="بنفسجي" title="بنفسجي" style="--k:#75588f"></button><button data-col="wine" aria-label="نبيتي" title="نبيتي" style="--k:#94505f"></button></div><p>الإضاءة</p><div class="row"><button data-md="auto">تلقائي</button><button data-md="light">فاتح</button><button data-md="dark">ليلي</button></div><p>حجم الخط</p><div class="row"><button data-fz="1">عادي</button><button data-fz="1.12">كبير</button><button data-fz="1.25">أكبر</button></div></details></aside>
@@ -185,6 +186,7 @@ const SUM={
 ['قواعد رسم أي دائرة كنترول',['Stop بيبقى <b>توالي</b>، وStart بيبقى مع نقطة الكونتاكتور <b>توازي</b> (Holding).','تشغيل من كذا مكان: أزرار Start <b>توازي</b>، وأزرار Stop <b>توالي</b>.','لازم زرارين مع بعض: أزرار Start <b>توالي</b>.','منع اتنين يشتغلوا مع بعض: حط NC من كل واحد في سكة التاني (<b>Interlock</b>).','واحد مايشتغلش غير لما التاني يشتغل: حط <b>NO</b> من التاني في سكته.']],
 ['لو نوع الزرار عكس اللي محتاجه',['وصل الزرار على ريليه مساعد R، واستخدم من الريليه <b>عكس</b> نوع الزرار.','Start NC: يشغل R على طول، ونستخدم NC من R مكان الـ Start.','Stop NO: يشغل R لما نضغط، ونستخدم NC من R مكان الـ Stop.']],
 ['من الزرار للـ Ladder',['لغات البرمجة: Ladder diagram، Statement list، Functional block.','رمز <b>−| |−</b> مقفول لما البت = 1. ورمز <b>−|/|−</b> مقفول لما البت = 0.','Start NO يبقى −| |−، وStart NC يبقى −|/|−.','<b>خد بالك:</b> Stop NC يبقى −| |− (لأن الدخل ON على طول)، وStop NO يبقى −|/|−.']],
+['ستار دلتا (إضافة)',['بنستخدمه عشان نقلل <b>تيار البدء</b> للموتورات الكبيرة: بيبقى <b>تلت</b> البدء المباشر، والعزم كمان بيبقى التلت.','3 كونتاكتورات وتايمر: <b>KM</b> رئيسي، <b>KY</b> ستار، <b>KΔ</b> دلتا.','يبدأ KM + KY، وبعد التايمر KY يفصل وKΔ يشتغل.','لازم <b>Interlock</b> بين KY وKΔ، وإلا يحصل قصر.','افتح الدائرة: <a href="#c17" style="color:var(--tl)">كلاسيك</a> أو <a href="#l7" style="color:var(--tl)">PLC</a>.']],
 ['عكس حركة الموتور',['بنبدل <b>أي فازتين</b> من الثلاثة. مثال السبورة: L1 L2 L3 يمين، وL1 L3 L2 شمال.','<b>Indirect</b>: لازم Stop الأول. <b>Direct</b>: تعكس على طول.']]]};
 
 /* ---------- الأسئلة: [id, فصل, سؤال, ترجمة, إجابة, ترجمة الإجابة, حيلة حفظ] ---------- */
@@ -291,7 +293,11 @@ const Q=[
 ['f8',6,'What are the PLC programming languages in the course?','ما لغات برمجة الـ PLC في المنهج؟',['Ladder diagram','Statement list','Functional block'],['المخطط السلمي','قائمة الأوامر','المخطط الصندوقي']],
 ['f9',6,'In a ladder diagram, what are the states of NO and NC contacts of I1?','في الـ Ladder، ما حالة نقاط I1 المفتوحة والمغلقة؟',['Input OFF: NO contact is open, NC contact is closed','Input ON: NO contact is closed, NC contact is open'],['الدخل OFF: نقطة NO مفتوحة ونقطة NC مغلقة','الدخل ON: نقطة NO مغلقة ونقطة NC مفتوحة']],
 ['f10',6,'Stop is a NC push button. Which contact is used in the ladder, and why?','زر Stop من نوع NC. ما النقطة المستخدمة في الـ Ladder ولماذا؟',['A NO contact −| |−','The NC button keeps the input ON, so the NO contact is already closed','Pressing Stop turns the input OFF and opens the rung'],['نقطة NO','لأن زر NC يبقي الدخل ON فتكون النقطة مغلقة أصلاً','الضغط على Stop يفصل الدخل فيفتح الخط']],
-['f11',6,'What is the function of an ON-delay timer in motor sequence?','ما وظيفة تايمر ON-delay في تتابع الموتورات؟',['Its contact closes after a set time from energizing its coil, so the next motor starts after a delay (5 s in the lecture).'],['نقطته تغلق بعد زمن محدد من تشغيل ملفه، فيبدأ الموتور التالي بعد تأخير (5 ثوان في المحاضرة).']]
+['f11',6,'What is the function of an ON-delay timer in motor sequence?','ما وظيفة تايمر ON-delay في تتابع الموتورات؟',['Its contact closes after a set time from energizing its coil, so the next motor starts after a delay (5 s in the lecture).'],['نقطته تغلق بعد زمن محدد من تشغيل ملفه، فيبدأ الموتور التالي بعد تأخير (5 ثوان في المحاضرة).']],
+['f12',6,'Why is star-delta starting used?','لماذا نستخدم بدء ستار دلتا؟',['To reduce the high starting current of large three phase motors','In star, the phase voltage is reduced to 1/√3, so the line starting current becomes 1/3 of direct on line (DOL)'],['لتقليل تيار البدء العالي للموتورات الكبيرة ثلاثية الفاز','في الستار جهد الملف يقل إلى 1/√3، فتيار البدء من الخط يصبح ثلث البدء المباشر DOL']],
+['f13',6,'Explain the operation of a star-delta starter.','اشرح عمل دائرة ستار دلتا.',['Start energizes the main contactor KM, the star contactor KY and the timer','The motor starts in star with low current','After the set time, the timer switches KY OFF','Then KΔ is switched ON and the motor runs in delta at full voltage'],['Start يشغل الكونتاكتور الرئيسي KM وكونتاكتور الستار KY والتايمر','الموتور يبدأ ستار بتيار قليل','بعد الزمن المحدد التايمر يفصل KY','بعدها يشتغل KΔ والموتور يعمل دلتا بالجهد الكامل'],'ستار، تايمر، دلتا'],
+['f14',6,'Why is interlock necessary between the star and delta contactors?','لماذا الـ Interlock ضروري بين الستار والدلتا؟',['If KY and KΔ close together, they make a three phase short circuit.'],['لو KY وKΔ قفلوا مع بعض يحدث قصر بين الثلاث فازات.']],
+['f15',6,'What are the disadvantages and conditions of star-delta starting?','ما عيوب وشروط بدء ستار دلتا؟',['Starting torque is also reduced to 1/3, so it suits no-load or light-load starting','The motor must be designed to run in delta at the line voltage','All six winding terminals must be available'],['عزم البدء أيضاً يقل إلى الثلث، فيناسب البدء بدون حمل أو بحمل خفيف','لازم الموتور يكون مصمماً للعمل دلتا على جهد الخط','لازم الستة أطراف للملفات تكون متاحة']]
 ];
 
 /* ---------- المقارنات: [id, فصل, عنوان EN, عنوان AR, أعمدة, صفوف] ، كل خلية "EN|AR" ---------- */
@@ -369,6 +375,10 @@ const CMP=[
 ['Current|التيار','High (motor current)|كبير (تيار الموتور)','Small (coil current)|صغير (تيار الملف)'],['Components|المكونات','Breaker, main contacts, overload, motor|قاطع ونقاط رئيسية وأوفرلود وموتور','Buttons, coils, auxiliary contacts, timers|أزرار وملفات ونقاط مساعدة وتايمرات'],['Supply|التغذية','Three phase|ثلاثي الفاز','Two wires (L-N or L-L)|طرفين']]],
 ['m23',6,'Electrical vs mechanical interlock','القفل الكهربي والميكانيكي',['Point|وجه المقارنة','Electrical|كهربي','Mechanical|ميكانيكي'],[
 ['How|الطريقة','NC contact in the other coil path|نقطة NC في سكة ملف الآخر','Part that blocks the other contactor|قطعة تمنع حركة الآخر'],['Where|المكان','In the control circuit|في دائرة التحكم','Between the two contactors|بين الكونتاكتورين']]],
+['m24',6,'Star vs delta connection','توصيلة ستار وتوصيلة دلتا',['Point|وجه المقارنة','Star (Y)|ستار','Delta (Δ)|دلتا'],[
+['Connection|التوصيل','X, Y, Z joined at one point|X وY وZ في نقطة واحدة','U-Z, V-X, W-Y joined|U مع Z، وV مع X، وW مع Y'],['Phase voltage|جهد الملف','V line / √3 (220 V)|جهد الخط ÷ √3 (220 فولت)','V line (380 V)|جهد الخط (380 فولت)'],['Line current|تيار الخط','= phase current|= تيار الملف','= √3 × phase current|= √3 × تيار الملف'],['Neutral point|نقطة تعادل','Yes|توجد','No|لا توجد'],['In the starter|في البدء','Starting|عند البدء','Running|أثناء التشغيل']]],
+['m25',6,'DOL vs star-delta starting','البدء المباشر والبدء ستار دلتا',['Point|وجه المقارنة','DOL|مباشر','Star-delta|ستار دلتا'],[
+['Starting current|تيار البدء','High, about 6 In|عالي، حوالي 6 أضعاف','1/3 of DOL|ثلث المباشر'],['Starting torque|عزم البدء','Full|كامل','1/3 of DOL|ثلث المباشر'],['Contactors|الكونتاكتورات','1','3 + timer|3 مع تايمر'],['Motor leads|أطراف الموتور','3','6'],['Cost|التكلفة','Low|قليلة','Higher|أعلى'],['Used for|الاستخدام','Small motors|الموتورات الصغيرة','Large motors, light load start|الموتورات الكبيرة ببدء خفيف']]],
 ];
 
 /* ---------- المصطلحات ---------- */
@@ -396,7 +406,9 @@ const MCQ=[
 ['Flash is faster than EEPROM because it works:','الفلاش أسرع من EEPROM لأنها تعمل:',['In blocks','Byte by byte','With UV light','With a battery'],0,'EEPROM بتمسح وتكتب byte byte.'],
 ['Overload class 20 means a maximum trip time of 20 s at:','Class 20 تعني أقصى زمن فصل 20 ثانية عند:',['7.2 × setting current','1.05 × setting current','1.2 × setting current','1.5 × setting current'],0,'التعريف دايماً عند 7.2.'],
 ['A motor starter is:','بادئ الموتور هو:',['Contactor + overload relay','Relay + fuse','Timer + relay','PLC + HMI'],0,''],
-['Which is NOT one of the six PLC components?','أي مما يلي ليس من مكونات الـ PLC الستة؟',['Overload relay','CPU','Memory','Programming port'],0,'الستة: Power supply, CPU, Memory, Input, Output, Programming port.']];
+['Which is NOT one of the six PLC components?','أي مما يلي ليس من مكونات الـ PLC الستة؟',['Overload relay','CPU','Memory','Programming port'],0,'الستة: Power supply, CPU, Memory, Input, Output, Programming port.'],
+['In star connection the phase voltage equals:','في توصيلة الستار جهد الملف يساوي:',['Line voltage / √3','Line voltage','√3 × line voltage','Line voltage / 3'],0,'380 ÷ √3 = 220 فولت.'],
+['Star-delta starting reduces the line starting current to:','بدء ستار دلتا يقلل تيار البدء من الخط إلى:',['1/3 of DOL','1/2 of DOL','1/√3 of DOL','1/6 of DOL'],0,'وعزم البدء كمان بيقل للتلت.']];
 /* عنصر: [نوع, اسم, x, y, خيارات]  النوع: po زرار NO، pc زرار NC، ko نقطة NO، kc نقطة NC، to نقطة تايمر، oc أوفرلود 95-96، oo أوفرلود 97-98، fu فيوز، ls ليمت، c ملف، tc ملف تايمر، la لمبة */
 const CIR=[
 {id:'c1',g:'تشغيل وإيقاف',t:'Start / Stop لموتور',en:'Start and stop a three phase induction motor',src:'شريحة PLC 65 والسبورة',W:5,H:7,
@@ -502,6 +514,12 @@ const CIR=[
  ops:['Start energizes K1 and T1.','T1 contact energizes K2; K2 NC contact stops K1.','T2 contact energizes K3; K3 NC contact stops K2.','T3 contact energizes K1 again, and the cycle repeats until Stop.'],
  opa:['Start يشغل K1 وT1.','نقطة T1 تشغل K2، ونقطة NC من K2 توقف K1.','نقطة T2 تشغل K3، ونقطة NC من K3 توقف K2.','نقطة T3 تشغل K1 تاني، والدورة تتكرر لحد Stop.'],
  key:'كل واحد يشغل اللي بعده بالتايمر، واللي بعده يوقفه بالـ NC.',note:'السبورة مش كاتبة زمن واضح للدائرة دي، فالزمن هنا 3 ثواني للتجربة بس.'},
+{id:'c17',g:'ستار دلتا',t:'بدء ستار دلتا بتايمر',en:'Automatic star-delta starter using a timer',src:'مضافة بناءً على طلبك. الشرائح فيها توصيلة الملفات بس، من غير دائرة التحكم',W:8.4,H:6,T:5,
+ e:[['oc','O.L',2,0],['pc','Stop',2,1],['po','Start',2,2],['ko','KM',3,2,{p:['13','14']}],['c','KM',2,5],['tc','T',3.6,5],['tn','T',5.4,3],['kc','KΔ',5.4,4],['c','KY',5.4,5],['to','T',7.2,3],['kc','KY',7.2,4],['c','KΔ',7.2,5]],
+ w:[[2,2,3,2],[2,3,7.2,3],[2,3,2,5],[3.6,3,3.6,5]],pw:{sd:1,k:['KM','KY','KΔ']},
+ ops:['Press Start: KM (main), KY (star) and timer T are energized. The motor starts in star with a low current.','KM contact 13-14 holds the circuit.','After 5 s the NC contact of T opens and KY is de-energized, so the star point opens.','The NO contact of T closes and KΔ is energized: the motor runs in delta.','NC contacts of KY and KΔ make the interlock, because star and delta together cause a short circuit.','Stop or overload disconnects everything.'],
+ opa:['اضغط Start: يشتغل KM الرئيسي وKY الستار والتايمر T. الموتور يبدأ ستار بتيار قليل.','نقطة KM 13-14 تثبت الدائرة.','بعد 5 ثواني نقطة T الـ NC تفتح وKY يفصل، فنقطة الستار تفتح.','نقطة T الـ NO تقفل وKΔ يشتغل: الموتور يكمل دلتا.','نقاط NC من KY وKΔ بتعمل Interlock، لأن الستار والدلتا مع بعض يعملوا قصر.','Stop أو الأوفرلود يفصل كل حاجة.'],
+ key:'KM شغال على طول. KY الأول، وبعد التايمر KΔ. وعمرهم ما يشتغلوا مع بعض.',note:'زمن 5 ثواني للتجربة. في الحقيقة بيتظبط لحد ما الموتور يقرب من سرعته.'},
 ];
 /* ladder: x نقطة NO، n نقطة NC، q ملف. الدخل: [عنوان، زرار، نوعه] */
 const LAD=[
@@ -531,6 +549,14 @@ const LAD=[
  ops:['Press Start: memory bit M1 turns ON and holds itself. Red is ON and T1 counts 5 s.','T1 finishes: Red turns OFF, Green turns ON and T2 counts 5 s.','T2 finishes: Green turns OFF, Yellow turns ON and T3 counts 2 s.','T3 finishes: its NC contact resets T1, so T2 and T3 also reset, and the cycle starts again from Red.','Press Stop: M1 turns OFF and all lamps go OFF.'],
  opa:['اضغط Start: بت الذاكرة M1 يشتغل ويثبت نفسه. الأحمر ينور وT1 يعد 5 ثواني.','T1 يخلص: الأحمر يطفي، الأخضر ينور، وT2 يعد 5 ثواني.','T2 يخلص: الأخضر يطفي، الأصفر ينور، وT3 يعد ثانيتين.','T3 يخلص: نقطته NC تصفر T1، فيتصفر T2 وT3 كمان، والدورة تبدأ من الأحمر.','اضغط Stop: M1 يفصل وكل اللمبات تطفي.'],
  key:'كل تايمر يشغل اللي بعده، وT3 يصفر T1. واللمبة = التايمر اللي قبلها خلص واللي بتاعها لسه.',note:'الأزمنة 5 و5 و2 ثانية للتجربة. لو الدكتور محدد أزمنة أو ترتيب تاني، غيّر الأرقام بس والفكرة هي هي.'},
+{id:'l7',t:'ستار دلتا بالـ PLC',en:'Star-delta starter using PLC',src:'مضافة بناءً على طلبك. الشرائح فيها توصيلة الملفات بس، من غير دائرة التحكم',W:6,H:4.6,T:5,
+ inp:[['I1','Start','no'],['I2','Stop','nc'],['I3','O.L 95-96','nc']],
+ e:[['x','I1',0,0],['x','Q1',0,1],['x','I2',2,0],['x','I3',3,0],['q','Q1',5,0],['x','Q1',0,2.2],['tc','T1',5,2.2],['x','Q1',0,3.4],['n','T1',1,3.4],['n','Q3',2,3.4],['q','Q2',5,3.4],['x','Q1',0,4.6],['x','T1',1,4.6],['n','Q2',2,4.6],['q','Q3',5,4.6]],
+ w:[[1,0,2,0],[1,0,1,1],[4,0,5,0],[1,2.2,5,2.2],[3,3.4,5,3.4],[3,4.6,5,4.6]],out:['Q1','Q2','Q3'],nm:['KM','KY','KΔ'],pw:{sd:1,k:['Q1','Q2','Q3'],n:['KM','KY','KΔ']},
+ eq:'Q1 (Main) = (I1 + Q1) · I2 · I3<br>T1 = Q1<br>Q2 (Star) = Q1 · NOT T1 · NOT Q3<br>Q3 (Delta) = Q1 · T1 · NOT Q2',
+ ops:['Q1 is the main contactor, Q2 is star and Q3 is delta.','Start energizes Q1 and holds it. Q1 starts timer T1 and Q2 (star).','After 5 s, T1 turns Q2 OFF and Q3 ON (delta).','NC contacts of Q2 and Q3 make the interlock.','Stop is NC and the overload contact 95-96 is NC, so both use NO contacts in the ladder.'],
+ opa:['Q1 الرئيسي، وQ2 الستار، وQ3 الدلتا.','Start يشغل Q1 ويثبته. Q1 يشغل التايمر T1 وQ2 (ستار).','بعد 5 ثواني T1 يفصل Q2 ويشغل Q3 (دلتا).','نقاط NC من Q2 وQ3 بتعمل الـ Interlock.','Stop نوعه NC ونقطة الأوفرلود 95-96 نوعها NC، فبنستخدم ليهم نقاط NO في الـ Ladder.'],
+ key:'T1 بـ NC في سطر الستار، وبـ NO في سطر الدلتا.',note:'في التنفيذ الحقيقي الـ PLC أسرع من الكونتاكتور، فلازم كمان Interlock بالأسلاك بين KY وKΔ، وتأخير صغير بين الستار والدلتا.'},
 ];
 {
 const $=s=>document.querySelector(s),el=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstElementChild};
@@ -555,7 +581,7 @@ class Net{
   this.L=this.key([this.seg[0][0],this.seg[0][1]]);this.N=this.key([this.seg[1][0],this.seg[1][1]]);
   this.settle()}
  inp(n){if(/^T\d/.test(n))return !!this.done[n];const i=this.d.inp.find(i=>i[0]===n);if(!i)return !!this.coil[n];const p=!!this.btn[i[1]];return i[2]==='nc'?!p:p}
- closed(e){const c=!!this.coil[e.n],b=!!this.btn[e.n];switch(e.t){case'po':case'ls':return b;case'pc':return !b;case'ko':return c;case'kc':return !c;case'to':return !!this.done[e.n];case'oc':return !this.ol;case'oo':return this.ol;case'fu':return true;case'x':return this.inp(e.n);case'n':return !this.inp(e.n)}return false}
+ closed(e){const c=!!this.coil[e.n],b=!!this.btn[e.n];switch(e.t){case'po':case'ls':return b;case'pc':return !b;case'ko':return c;case'kc':return !c;case'to':return !!this.done[e.n];case'tn':return !this.done[e.n];case'oc':return !this.ol;case'oo':return this.ol;case'fu':return true;case'x':return this.inp(e.n);case'n':return !this.inp(e.n)}return false}
  solve(){const f={};const r=k=>{while(f[k]!==undefined&&f[k]!==k)k=f[k];return k},u=(a,b)=>{a=r(a);b=r(b);if(a!==b)f[a]=b};
   this.segp.forEach(ks=>ks.forEach(k=>u(ks[0],k)));this.els.forEach(e=>{if(this.closed(e))u(this.key(e.a),this.key(e.b))});this.r=r}
  settle(){for(let n=0;n<60;n++){this.solve();const l=this.r(this.L),z=this.r(this.N);let ch=false;
@@ -596,12 +622,12 @@ function drawNet(n){
     if(e.t==='tc'){s+=tx(x+24,y+33,e.n);if(on){const T=n.dur(e.n),p=n.done[e.n]?1:Math.min(1,(Date.now()-n.t0[e.n])/1000/T);s+=`<rect x="${x-8}" y="${y+38}" width="${27*p}" height="4" fill="var(--red)"/>`+tx(x+24,y+48,(T*p).toFixed(0)+' s','start','sm')}}else s+=tx(x-24,y+33,e.n,'end')}
    continue}
   /* نقاط التلامس */
-  const nc=['pc','kc','oc'].includes(e.t),pb=['po','pc'].includes(e.t),d=pb&&R?1:nc?1:-1;
+  const nc=['pc','kc','oc','tn'].includes(e.t),pb=['po','pc'].includes(e.t),d=pb&&R?1:nc?1:-1;
   s+=ln(x,y,x,y+16,ca)+ln(x,y+40,x,y+V,cb);
   const c=cl&&n.hot(e.a)?live:I;
   if(nc){s+=ln(x,y+16,x+10*1,y+16,I);s+=cl?ln(x,y+40,x+9,y+12,c,2.5):ln(x,y+40,x+20,y+20,c,2.5)}
   else s+=cl?ln(x,y+40,x,y+16,c,2.5):ln(x,y+40,x-12,y+17,c,2.5);
-  if(e.t==='to')s+=`<path d="M${x-5} ${y+27}h-9m0 -7q-8 7 0 14" fill="none" stroke="${I}" stroke-width="2"/>`;
+  if(e.t==='to'||e.t==='tn')s+=`<path d="M${x-5} ${y+27}h-9m0 -7q-8 7 0 14" fill="none" stroke="${I}" stroke-width="2"/>`;
   if(e.t==='oc'||e.t==='oo')s+=`<path d="M${x+(nc?5:-5)} ${y+28}h${nc?-19:-9}v-6h-6v12h6" fill="none" stroke="${I}" stroke-width="1.5" stroke-dasharray="3 2"/>`;
   if(e.t==='ls')s+=`<circle cx="${x-14}" cy="${y+28}" r="4" fill="none" stroke="${I}" stroke-width="2"/>`;
   if(pb){const q=n.btn[e.n]?6:0;const bx=x+side*(28-q);s+=`<line x1="${x+(nc?4:-4)}" y1="${y+28}" x2="${bx}" y2="${y+28}" stroke="${I}" stroke-dasharray="4 3" stroke-width="1.5"/><path d="M${bx-side*5} ${y+19}h${side*5}v18h${-side*5}" fill="none" stroke="${I}" stroke-width="2"/>`+lab(e.n,33)}
@@ -622,7 +648,17 @@ function drawPower(n){const pw=n.d.pw;if(!pw)return'';const C=['var(--red)','var
  const rails=(W)=>{['L1','L2','L3'].forEach((t,i)=>{s+=ln(28,18+i*16,W-8,18+i*16,C[i],2.5)+tx(4,23+i*16,t)})};
  const taps=(x,y)=>{for(let i=0;i<3;i++)s+=ln(x+i*26,18+i*16,x+i*26,y,C[i],2.5)+`<circle cx="${x+i*26}" cy="${18+i*16}" r="4" fill="${C[i]}"/>`};
  let W,H=326;
- if(pw.rev){W=330;const k=pw.k||['KM1','KM2'],nm=pw.n||k,x=64,x2=218;rails(W);taps(x,72);cb(x,72);
+ if(pw.sd){W=420;H=424;const[k,y,d]=pw.k,nm=pw.n||pw.k,x=64,xd=216,xy=326,ys=[352,362,372];rails(W);taps(x,72);cb(x,72);
+  for(let i=0;i<3;i++)s+=ln(x+i*26,118,x+i*26,146,C[i],2.5)+`<path d="M${x+i*26} ${121+i*8}H${xd+i*26}V146" fill="none" stroke="${C[i]}" stroke-width="2.5"/><circle cx="${x+i*26}" cy="${121+i*8}" r="3.5" fill="${C[i]}"/>`;
+  const m=poles(x,146,k,nm[0]),D=poles(xd,146,d,nm[2],'r'),Y=poles(xy,226,y,nm[1],'r');
+  const cs=m?C:[off,off,off],cb2=D?C:m&&Y?[C[2],C[0],C[1]]:[off,off,off];
+  for(let i=0;i<3;i++)s+=ln(x+i*26,182,x+i*26,196,cs[i],2.5);ol(x,196,cs);
+  for(let i=0;i<3;i++){const X=x+i*26;s+=ln(X,224,X,244,cs[i],2.5)+`<path d="M${X} 334V${ys[i]}H${xy+i*26}V262M${xd+i*26} 182V${ys[i]}" fill="none" stroke="${cb2[i]}" stroke-width="2.5"/><circle cx="${xd+i*26}" cy="${ys[i]}" r="3.5" fill="${I}"/>`}
+  s+=ln(xy,226,xy+52,226,I,4)+tx(xy+26,214,'Star point','middle','sm');
+  const on=m&&(Y||D);s+=`<circle cx="90" cy="289" r="48" fill="var(--pale)" stroke="${I}" stroke-width="2.5"/><g class="${on?'spin'+(Y?' slow':''):''}"><circle cx="90" cy="289" r="24" fill="none" stroke="${on?'var(--grn)':'var(--line)'}" stroke-width="5" stroke-dasharray="25 12.7"/></g>`+tx(90,294,'M','middle');
+  ['U','V','W'].forEach((t,i)=>s+=tx(x+i*26,260,t,'middle'));['Z','X','Y'].forEach((t,i)=>s+=tx(x+i*26,328,t,'middle'));
+  s+=tx(W/2,412,Y&&m?'STAR: phase voltage = 380 / √3 = 220 V':D&&m?'DELTA: phase voltage = 380 V':'Motor OFF','middle')}
+ else  if(pw.rev){W=330;const k=pw.k||['KM1','KM2'],nm=pw.n||k,x=64,x2=218;rails(W);taps(x,72);cb(x,72);
   for(let i=0;i<3;i++){const y=122+i*7;s+=ln(x+i*26,118,x+i*26,152,C[i],2.5)}
   for(let i=0;i<3;i++)s+=ln(x2+i*26,18+i*16,x2+i*26,152,C[i],2.5)+`<circle cx="${x2+i*26}" cy="${18+i*16}" r="4" fill="${C[i]}"/>`;
   const a=poles(x,152,k[0],nm[0]),b=poles(x2,152,k[1],nm[1],'r');
@@ -645,11 +681,19 @@ function drawTraffic(n){const L=[['Red','Q1','T1',0],['Yellow','Q3','T3',2],['Gr
  [0,5,10,12].forEach(v=>s+=tx(X+v*k,268,v+' s','middle','sm'));s+=tx(X+180,36,'Timing diagram','middle');if(now!==null)s+=ln(X+now*k,50,X+now*k,250,'var(--ink)',2.5);
  return`<svg class="wd" viewBox="0 0 690 312" style="width:690px" role="img" aria-label="Traffic light and timing diagram">${s}</svg>`}
 
+/* ===== توصيلة الملفات ===== */
+function drawWind(n){const[k,y,d]=n.d.pw.k,Y=n.coil[k]&&n.coil[y],D=n.coil[k]&&n.coil[d],C=['var(--red)','var(--blue)','var(--grn)'];
+ const w=(a,b,c,e,on,i)=>{const L=Math.hypot(c-a,e-b),r=Math.atan2(e-b,c-a)*180/Math.PI,q=(L-48)/2;return`<path transform="translate(${a} ${b}) rotate(${r})" d="M0 0h${q}a8 8 0 0 1 16 0a8 8 0 0 1 16 0a8 8 0 0 1 16 0H${L}" fill="none" stroke="${on?C[i]:'var(--wire)'}" stroke-width="3"/>`};
+ let s='';const ph=(x,y0,t,a)=>tx(x,y0,t,a);
+ s+=tx(130,22,'Star (Y)','middle')+w(130,48,130,128,Y,0)+w(210,186,130,128,Y,1)+w(50,186,130,128,Y,2)+`<circle cx="130" cy="128" r="5" fill="var(--ink)"/>`+ph(140,52,'L1 - U')+ph(214,204,'L2 - V','middle')+ph(46,204,'L3 - W','middle')+tx(142,122,'X Y Z')+tx(130,232,'V phase = V line / √3','middle','sm');
+ s+=tx(400,22,'Delta (Δ)','middle')+w(400,48,480,186,D,0)+w(480,186,320,186,D,1)+w(320,186,400,48,D,2)+[[400,48],[480,186],[320,186]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="var(--ink)"/>`).join('')+ph(410,48,'L1 - U Z')+ph(480,208,'L2 - V X','middle')+ph(320,208,'L3 - W Y','middle')+tx(400,232,'V phase = V line','middle','sm');
+ return`<svg class="wd" viewBox="0 0 530 244" style="width:662px" role="img" aria-label="Star and delta winding connections">${s}</svg>`}
+
 /* ===== توصيل الدخل والخرج ===== */
 function drawIO(n){const d=n.d,I='var(--ink)';let s='',x=0;
  d.inp.forEach(([a,b,t],i)=>{const X=10+i*128,on=n.inp(a),p=!!n.btn[b],cl=t==='nc'?!p:p,c=on?'var(--grn)':'var(--wire)';
   s+=tx(X,16,'−')+tx(X+100,16,'+24V','middle')+ln(X+4,22,X+4,70,'var(--blue)')+ln(X+4,70,X+20,70,'var(--blue)')+`<rect x="${X+20}" y="58" width="50" height="24" fill="${on?'var(--lit)':'var(--paper)'}" stroke="${I}" stroke-width="2"/>`+tx(X+45,75,a,'middle')+ln(X+70,70,X+92,70,c)+ln(X+92,70,X+92,54,c)+ln(X+92,22,X+92,34,'var(--red)')+(t==='nc'?ln(X+92,34,X+101,34,I)+(cl?ln(X+92,54,X+100,30,I,2.5):ln(X+92,54,X+110,38,I,2.5)):(cl?ln(X+92,54,X+92,34,I,2.5):ln(X+92,54,X+82,36,I,2.5)))+tx(X+60,102,`${b} (${t==='nc'?'NC':'NO'})`,'middle')+tx(X+60,118,on?'ON = 1':'OFF = 0','middle','sm')});
- const W=20+d.inp.length*128;let o='';d.out.forEach((q,i)=>{const X=10+i*200,on=n.coil[q],nm=d.lamps?d.lamps[i]:d.out.length>1||/^l0/.test(d.id)?'KM'+(i+1):'KM',c=on?'var(--red)':'var(--wire)';
+ const W=20+d.inp.length*128;let o='';d.out.forEach((q,i)=>{const X=10+i*200,on=n.coil[q],nm=d.nm?d.nm[i]:d.lamps?d.lamps[i]:d.out.length>1||/^l0/.test(d.id)?'KM'+(i+1):'KM',c=on?'var(--red)':'var(--wire)';
   o+=tx(X,31,'L')+ln(X+12,26,X+30,26,'var(--red)')+(on?ln(X+54,26,X+30,26,I,2.5):ln(X+54,26,X+33,14,I,2.5))+tx(X+42,48,q,'middle')+ln(X+54,26,X+84,26,c)+(d.lamps?ln(X+84,26,X+92,26,c)+ln(X+116,26,X+124,26,'var(--blue)')+`<circle cx="${X+104}" cy="26" r="12" fill="${on?LC[i][0]:'var(--paper)'}" stroke="${I}" stroke-width="2"/>`+ln(X+96,18,X+112,34,I,1.5)+ln(X+96,34,X+112,18,I,1.5):`<rect x="${X+84}" y="14" width="40" height="24" fill="${on?'var(--lit)':'var(--paper)'}" stroke="${I}" stroke-width="2"/>`+ln(X+84,38,X+124,14,I,1.5)+tx(X+82,14,'A1','end','sm')+tx(X+127,14,'A2','start','sm'))+tx(X+104,54,nm,'middle')+ln(X+124,26,X+150,26,'var(--blue)')+tx(X+156,31,'N')});
  const WO=20+d.out.length*200-20;
  return`<h3>توصيل الدخل</h3><div class="scroll"><svg class="${W>420?'wd':''}" viewBox="0 0 ${W} 124" style="width:${W}px">${s}</svg></div><h3 style="margin-top:12px">توصيل الخرج</h3><div class="scroll"><svg viewBox="0 0 ${WO} 60" style="width:${WO}px">${o}</svg></div>`}
@@ -661,12 +705,12 @@ function mount(box,def,lad,mini){
  const hasOL=!lad&&def.e.some(e=>e[0]==='oc');
  const sticky=b=>/L\.S|O\.L/.test(b);
  box.innerHTML=`<div class="row ctl">${btns.map(b=>`<button class="pb ${/Stop|O\.L/.test(b)?'st':'go'}" data-b="${b}" lang="en" aria-pressed="false">${b}</button>`).join('')}</div><div class="row util">${hasOL?'<button data-ol aria-pressed="false">اعمل Overload</button>':''}${def.trip?`<button data-trip aria-pressed="false">وقّف M2 لوحده (تجربة)</button>`:''}${mini?'':`<button data-hold aria-pressed="${hold}">تثبيت الضغط</button><button data-hide aria-pressed="false">اخفي الرسمة وارسمها</button>`}</div>
- <p class="state" aria-live="polite"></p>${def.traffic?'<div class="pane" style="margin-top:14px"><h3>إشارة المرور ومخطط الزمن</h3><div class="scroll trf"></div></div>':''}${mini?'<div class="scroll net"></div>':`<div class="sim ${def.W*(lad?74:U)>550?'wide':''}"><div class="pane"><h3>${lad?'Ladder diagram':'دائرة التحكم Control'}</h3><div class="scroll net"></div>${lad?`<p lang="en" style="font-weight:700;margin-top:10px;overflow-wrap:anywhere">${def.eq}</p>`:''}</div><div class="pane">${lad?'<div class="io"></div>':'<h3>دائرة القوى Power</h3><div class="scroll pow"></div>'}</div></div>${lad&&def.pw?'<div class="pane" style="margin-top:16px"><h3>دائرة القوى Power</h3><div class="scroll pow"></div></div>':''}`}`;
+ <p class="state" aria-live="polite"></p>${def.traffic?'<div class="pane" style="margin-top:14px"><h3>إشارة المرور ومخطط الزمن</h3><div class="scroll trf"></div></div>':''}${mini?'<div class="scroll net"></div>':`<div class="sim ${def.W*(lad?74:U)>550?'wide':''}"><div class="pane"><h3>${lad?'Ladder diagram':'دائرة التحكم Control'}</h3><div class="scroll net"></div>${lad?`<p lang="en" style="font-weight:700;margin-top:10px;overflow-wrap:anywhere">${def.eq}</p>`:''}</div><div class="pane">${lad?'<div class="io"></div>':'<h3>دائرة القوى Power</h3><div class="scroll pow"></div>'}</div></div>${def.pw?.sd?'<div class="pane" style="margin-top:16px"><h3>توصيلة ملفات الموتور دلوقتي</h3><div class="scroll wnd"></div></div>':''}${lad&&def.pw?'<div class="pane" style="margin-top:16px"><h3>دائرة القوى Power</h3><div class="scroll pow"></div></div>':''}`}`;
  const q=s=>box.querySelector(s);
  let last='';
  const draw=()=>{const nt=q('.net'),sl=nt.scrollLeft;nt.innerHTML=drawNet(n);nt.scrollLeft=sl;
   const ks=(lad?def.e.filter(e=>e[0]==='q'):def.e.filter(e=>e[0]==='c')).map(e=>e[1]),on=[...new Set(ks)].filter(k=>n.coil[k]);
-  const sig=on.join()+n.ol;if(q('.pow')&&sig!==last)q('.pow').innerHTML=drawPower(n);last=sig;if(q('.io')){const z=[...box.querySelectorAll('.io .scroll')].map(x=>x.scrollLeft);q('.io').innerHTML=drawIO(n);box.querySelectorAll('.io .scroll').forEach((x,i)=>x.scrollLeft=z[i]||0)}if(q('.trf')){const f=q('.trf'),z=f.scrollLeft;f.innerHTML=drawTraffic(n);f.scrollLeft=z}
+  const sig=on.join()+n.ol;if(q('.wnd')&&sig!==last)q('.wnd').innerHTML=drawWind(n);if(q('.pow')&&sig!==last)q('.pow').innerHTML=drawPower(n);last=sig;if(q('.io')){const z=[...box.querySelectorAll('.io .scroll')].map(x=>x.scrollLeft);q('.io').innerHTML=drawIO(n);box.querySelectorAll('.io .scroll').forEach((x,i)=>x.scrollLeft=z[i]||0)}if(q('.trf')){const f=q('.trf'),z=f.scrollLeft;f.innerHTML=drawTraffic(n);f.scrollLeft=z}
   const say=on.length?'شغال دلوقتي: '+on.join(' ، '):'كله واقف. جرب الأزرار.';if(q('.state').textContent!==say)q('.state').textContent=say;
   box.querySelectorAll('.pb').forEach(b=>{const p=!!n.btn[b.dataset.b];b.classList.toggle('on',p);b.setAttribute('aria-pressed',p)})};
  const run=()=>{if(!timer)timer=setInterval(()=>{if(!box.isConnected){clearInterval(timer);timer=null;return}const a=n.tick();draw();if(!a&&!n.els.some(e=>e.t==='tc'&&n.coil[e.n]&&!n.done[e.n])){clearInterval(timer);timer=null}},100)};
@@ -681,7 +725,7 @@ function mount(box,def,lad,mini){
  tg('[data-ol]',(v,b)=>{n.ol=v;b.textContent=v?'Reset للأوفرلود':'اعمل Overload';n.settle();draw()});
  tg('[data-trip]',v=>{n.trip=v;n.settle();draw()});
  tg('[data-hold]',v=>{hold=v;if(!v){btns.forEach(b=>{if(!sticky(b))n.btn[b]=false});n.settle();draw()}});
- tg('[data-hide]',(v,b)=>{box.querySelectorAll('.net,.pow,.io').forEach(x=>x.style.visibility=v?'hidden':'');b.textContent=v?'اظهر الرسمة وراجع':'اخفي الرسمة وارسمها'});
+ tg('[data-hide]',(v,b)=>{box.querySelectorAll('.net,.pow,.io,.wnd').forEach(x=>x.style.visibility=v?'hidden':'');b.textContent=v?'اظهر الرسمة وراجع':'اخفي الرسمة وارسمها'});
  draw();if(def.T)run();return n}
 
 /* ===== مخطط مكونات الـ PLC ===== */
@@ -723,7 +767,7 @@ const V_={
   tg('[data-f]',v=>{f=v?'left':'all';save('qf',f)});tg('[data-a]',v=>{all=v;save('qall',v)});tg('[data-t]',v=>{qtr=v;save('qtr',v)})},
  cmp(m,c=load('cc','0')){save('cc',c);m.innerHTML=`<section><h2>المقارنات</h2><p class="mut">${CMP.length} مقارنة. كل جدول ليه زرار ترجمة.</p></section>`;const s=m.firstChild;s.append(chips(c,true,k=>V_.cmp(m,k)));
   CMP.filter(x=>c==0||x[1]==c).forEach(x=>{const d=el(`<div class="block"></div>`);let ar=false;const cell=v=>{const p=v.split('|');return ar?(p[1]??p[0]):p[0]};
-   const r=()=>{d.innerHTML=`<div class="row" style="justify-content:space-between"><h3 ${ar?'':'lang="en"'}>${ar?x[3]:x[2]}</h3><button aria-pressed="${ar}">${ar?'English':'ترجمة'}</button></div><p class="mut" style="margin-bottom:8px">${['m7','m12','m15'].includes(x[0])?'جدول من المحاضرة':'جدول مجمّع من المنهج ومكمّل بشرح'}</p><div class="scroll"><table ${ar?'':'lang="en"'} style="min-width:${x[4].length>3?x[4].length*130:0}px"><thead><tr>${x[4].map(h=>`<th>${cell(h)}</th>`).join('')}</tr></thead><tbody>${x[5].map(w=>`<tr>${w.map((v,i)=>i?`<td>${cell(v)}</td>`:`<th scope="row">${cell(v)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;d.querySelector('button').onclick=()=>{ar=!ar;r();d.querySelector('button').focus()}};r();s.append(d)})},
+   const r=()=>{d.innerHTML=`<div class="row" style="justify-content:space-between"><h3 ${ar?'':'lang="en"'}>${ar?x[3]:x[2]}</h3><button aria-pressed="${ar}">${ar?'English':'ترجمة'}</button></div><p class="mut" style="margin-bottom:8px">${['m24','m25'].includes(x[0])?'إضافة للتوضيح، مش من الشرائح':['m7','m12','m15'].includes(x[0])?'جدول من المحاضرة':'جدول مجمّع من المنهج ومكمّل بشرح'}</p><div class="scroll"><table ${ar?'':'lang="en"'} style="min-width:${x[4].length>3?x[4].length*130:0}px"><thead><tr>${x[4].map(h=>`<th>${cell(h)}</th>`).join('')}</tr></thead><tbody>${x[5].map(w=>`<tr>${w.map((v,i)=>i?`<td>${cell(v)}</td>`:`<th scope="row">${cell(v)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;d.querySelector('button').onclick=()=>{ar=!ar;r();d.querySelector('button').focus()}};r();s.append(d)})},
  term(m){m.innerHTML=`<section><h2>المصطلحات</h2><p class="mut">النطق التقريبي والمعنى لأهم ${TERMS.length} كلمة في المنهج.</p><input class="inp" id="tsearch" type="search" placeholder="دور على كلمة" aria-label="دور على كلمة" style="margin-block:16px"><div class="scroll"><table><thead><tr><th>الكلمة</th><th>النطق</th><th>المعنى</th></tr></thead><tbody></tbody></table></div></section>`;
   const r=t=>m.querySelector('tbody').innerHTML=TERMS.filter(x=>x.join(' ').toLowerCase().includes(t)).map(x=>`<tr><th scope="row"><bdi>${x[0]}</bdi></th><td>${x[1]}</td><td>${x[2]}</td></tr>`).join('');r('');$('#tsearch').oninput=e=>r(e.target.value.trim().toLowerCase())},
  test(m){m.innerHTML=`<section><h2>اختبر نفسك</h2><p class="mut">كروت: افتكر الإجابة وبعدين اكشفها، واللي ماعرفتوش هيرجعلك تاني. أو اختيار من متعدد.</p><div class="row" style="margin-block:16px"><button data-m="cards" class="main">كروت الأسئلة</button><button data-m="mcq">اختيار من متعدد (${MCQ.length})</button></div><div class="tb"></div></section>`;
